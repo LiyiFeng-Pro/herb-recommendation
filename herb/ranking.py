@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 from scipy import sparse
-from scoring import symptoms, targets, moments, evidence, bias
+from .scoring import symptoms, targets, moments, evidence, bias
 
 K = 20
 SEEDS = (4661, 4663, 4679)

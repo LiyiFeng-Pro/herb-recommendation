@@ -3,7 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
-from settings import ROOT
+from .settings import ROOT
 from scipy import sparse
 from scipy.linalg import eigh, svd
 from threadpoolctl import threadpool_limits

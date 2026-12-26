@@ -6,16 +6,16 @@ for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ[k] = "2"
 os.environ["MKL_THREADING_LAYER"] = "SEQUENTIAL"
 import sys
-from settings import ROOT
+from .settings import ROOT
 
-from dataset import load_data, verify_inputs
+from .dataset import load_data, verify_inputs
 import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
-from scoring import initial
+from .scoring import initial
 from pathlib import Path
 
-CACHE = Path(__file__).resolve().parent / "work"
+CACHE = Path(__file__).resolve().parents[1] / "work"
 
 
 def split(features, labels, test, k):

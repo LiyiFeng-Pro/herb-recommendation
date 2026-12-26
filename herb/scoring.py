@@ -1,9 +1,9 @@
 import numpy as np
 from collections import Counter
 from scipy import sparse
-from neural import train_symptom, train_gain
-import profile_kernel, graph, retrieval
-from retrieval import NEIGHBOR, fit_predict as retrieve
+from .neural import train_symptom, train_gain
+from . import profile_kernel, graph, retrieval
+from .retrieval import NEIGHBOR, fit_predict as retrieve
 
 MLP = dict(
     epochs=36,

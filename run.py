@@ -2,13 +2,13 @@
 
 import argparse
 import hashlib
-from prepare import CACHE, ROOT, prepare, split, load_data
+from herb.prepare import CACHE, ROOT, prepare, split, load_data
 import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
-from dataset import write_submission, verify_inputs
+from herb.dataset import write_submission, verify_inputs
 from concurrent.futures import ProcessPoolExecutor
-from ranking import attributes, train, refine, SEEDS
+from herb.ranking import attributes, train, refine, SEEDS
 
 EXPECTED = "784da9aad02aabdf82fd64164b5bd3de8ca64c5b461a844b8df78862089828a9"
 

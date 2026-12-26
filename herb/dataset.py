@@ -3,7 +3,7 @@
 import csv
 import hashlib
 import json
-from settings import ROOT
+from .settings import ROOT
 from pathlib import Path
 
 

@@ -1,6 +1,6 @@
 from collections import Counter
 import numpy as np
-from settings import ROOT
+from .settings import ROOT
 
 NEIGHBOR = dict(duplicate_power=1.0, power=4, idf=0.75, missing=2.0, extra=0.3, mass_power=0.7)
 MAX_COUNT = 15

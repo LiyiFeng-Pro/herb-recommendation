@@ -36,7 +36,7 @@ course/
     └── symptom_bge.npz
 ```
 
-也可以保留文件的原位置。在运行前把环境变量设为同时包含这两个目录的上级目录，例如 `$env:HERB_DATA = "D:\course\Herb_Recommendation_2026"`。程序会按 `inputs.sha256` 核对七个文件。请保持原始文件编码和行顺序。
+也可以保留文件的原位置。在运行前把环境变量设为同时包含这两个目录的上级目录，例如 `$env:HERB_DATA = "D:\course\Herb_Recommendation_2026"`。程序会按 `herb/inputs.sha256` 核对七个文件。请保持原始文件编码和行顺序。
 
 ### 3. 运行训练和预测
 
@@ -65,12 +65,24 @@ python run.py
 3. **交叉重排**。按记录编号分成 100 个连续块，用种子 46171 打乱块序并轮流分入四折。每折的候选和特征只由另外三折产生。对初排前 20 味药各提取 19 个特征，分别经过两层交叉网络与全连接网络，拼接后预测对数分数的修正量。三个随机种子 4661、4663、4679 各训练 5 轮，取修正量均值。
 4. **统计校正与输出**。用重排后前 30 味药的共现关系调整搭配得分，并对初排前 20 味药修正重复处方带来的偏差。最终对全部药品按分数降序排列，同分时编号小的在前，取前 5 味。
 
-## 代码索引
+## 项目结构
 
-| 文件 | 用途 |
-|---|---|
-| `run.py`、`prepare.py` | 数据划分、四折与全量训练、输出校验 |
-| `settings.py`、`dataset.py` | 定位数据、核对输入、读写比赛文件 |
-| `retrieval.py`、`neural.py`、`profile_kernel.py` | 检索、神经预测和核回归 |
-| `graph.py`、`scoring.py` | 共现图双塔、初排融合与批次校正 |
-| `ranking.py` | 交叉网络、列表损失和候选校正 |
+从根目录运行 `python run.py` 即可。模型实现集中在 `herb/`，其中的模块由入口统一调用。
+
+```text
+run.py                  训练、预测与最终文件校验
+requirements.txt        Python 依赖
+herb/
+├── settings.py         数据目录
+├── dataset.py          输入校验与数据读写
+├── inputs.sha256       七个课程文件的校验值
+├── prepare.py          四折划分与全量训练
+├── retrieval.py        相似症状检索
+├── neural.py           神经网络预测
+├── profile_kernel.py   核回归
+├── graph.py            共现图双塔
+├── scoring.py          初排融合与批次校正
+└── ranking.py          交叉网络重排与统计校正
+course/                 本地课程数据
+work/                   运行后生成的中间文件与提交文件
+```

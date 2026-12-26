@@ -3,4 +3,4 @@
 import os
 from pathlib import Path
 
-ROOT = Path(os.environ.get("HERB_DATA", Path(__file__).resolve().parent / "course")).resolve()
+ROOT = Path(os.environ.get("HERB_DATA", Path(__file__).resolve().parents[1] / "course")).resolve()
