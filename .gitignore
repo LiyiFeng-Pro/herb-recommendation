@@ -1,0 +1,12 @@
+course/
+work/
+*.npz
+*.csv
+*.pt
+*.npy
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.idea/
+.vscode/
